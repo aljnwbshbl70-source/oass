@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>آسف يا اوساراغي 💗</title>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--night:#1b1030;--plum:#3a1b5c;--rose:#ff8fb8;--blush:#ffd6e6;--gold:#ffe3a3;--ink:#fff7fb;
+--p1:url(https://up6.cc/2026/10/179106289916781.jpg);--p2:url(https://up6.cc/2026/10/179106289921092.jpg);
+--p3:url(https://up6.cc/2026/10/179106289924613.jpg);--p4:url(https://up6.cc/2026/10/17910628992714.jpg)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Tajawal',sans-serif;color:var(--ink);background:var(--night);overflow-x:hidden;line-height:1.9}
+.heart{position:fixed;bottom:-40px;pointer-events:none;z-index:5;animation:rise linear forwards}
+@keyframes rise{to{transform:translateY(-115vh) rotate(25deg);opacity:0}}
+
+/* every section = one of her photos as a tinted backdrop, same plum wash everywhere */
+main{position:fixed;inset:0}
+.scene{position:absolute;inset:0;overflow-y:auto;opacity:0;visibility:hidden;transition:opacity .8s,visibility .8s;display:flex;flex-direction:column;align-items:center;justify-content:safe center;text-align:center;padding:80px 22px 130px;
+background:linear-gradient(180deg,rgba(27,16,48,.35),rgba(58,27,92,.55) 55%,rgba(27,16,48,.92)),var(--bg) center/cover no-repeat;background-color:var(--plum)}
+.scene::before,.scene::after{content:"";position:absolute;left:0;right:0;height:110px;pointer-events:none}
+.scene::before,.scene::after{display:none}
+.scene>*{position:relative;z-index:1}
+.scene.on{opacity:1;visibility:visible}
+#s1{--bg:var(--p1)}
+#s2{--bg:var(--p2)}#s3{--bg:var(--p3)}#s4{--bg:var(--p4)}
+
+#gate{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center;padding:24px;
+background:linear-gradient(rgba(27,16,48,.7),rgba(27,16,48,.92)),var(--p3) center/cover,var(--night);transition:opacity .9s,visibility .9s}
+#gate.gone{opacity:0;visibility:hidden}
+#gate .big{font-size:76px;animation:beat 1.3s infinite}
+@keyframes beat{50%{transform:scale(1.18)}}
+#gate h2{font-family:'Aref Ruqaa',serif;font-size:34px;color:var(--blush)}
+button{font-family:'Tajawal',sans-serif}
+.btn,#gate button{font-weight:700;font-size:19px;border:0;border-radius:40px;padding:13px 34px;color:#3a1250;background:linear-gradient(135deg,var(--blush),var(--rose));cursor:pointer;box-shadow:0 0 30px rgba(255,143,184,.5)}
+.btn.alt{background:rgba(255,255,255,.14);color:var(--ink);box-shadow:none;border:1px solid var(--blush)}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+
+h1{font-family:'Aref Ruqaa',serif;font-size:clamp(46px,13vw,80px);line-height:1.35;color:var(--blush);text-shadow:0 2px 30px rgba(27,16,48,.9),0 0 30px rgba(255,143,184,.6)}
+.sub{font-size:20px;max-width:28ch;margin-top:14px;text-shadow:0 2px 14px rgba(27,16,48,.9)}
+h2.t{font-family:'Aref Ruqaa',serif;font-size:38px;color:var(--gold);margin-bottom:22px;text-shadow:0 2px 16px rgba(27,16,48,.9)}
+
+.card{width:100%;max-width:560px;background:rgba(27,16,48,.55);border:1px solid rgba(255,214,230,.35);border-radius:28px;padding:30px 24px;font-size:19px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);text-align:right}
+.card p+p{margin-top:14px}
+.words{display:grid;gap:14px;width:100%;max-width:560px}
+.w{padding:20px;font-size:19px;background:rgba(27,16,48,.5);border:1px solid rgba(255,214,230,.35);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.w:nth-child(even){border-radius:24px 24px 24px 6px}.w:nth-child(odd){border-radius:24px 24px 6px 24px}
+.row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:24px}
+#yes{margin-top:26px;font-family:'Aref Ruqaa',serif;font-size:30px;color:var(--blush);min-height:50px;text-shadow:0 2px 14px rgba(27,16,48,.9)}
+
+#nav{position:fixed;bottom:0;left:0;right:0;z-index:20;display:flex;align-items:center;justify-content:center;gap:14px;padding:16px 14px calc(16px + env(safe-area-inset-bottom,0px));background:linear-gradient(transparent,rgba(27,16,48,.85) 60%)}
+#nav button{border:1px solid var(--blush);background:rgba(27,16,48,.65);color:var(--ink);font-weight:700;font-size:17px;border-radius:30px;padding:10px 22px;cursor:pointer;backdrop-filter:blur(6px)}
+#nav button:disabled{opacity:.3;cursor:default}
+#next:not(:disabled){background:linear-gradient(135deg,var(--blush),var(--rose));color:#3a1250;border:0}
+#dots{display:flex;gap:8px}
+#dots i{width:9px;height:9px;border-radius:50%;background:rgba(255,214,230,.35);transition:.3s}
+#dots i.on{background:var(--blush);width:24px;border-radius:6px}
+#toast{position:fixed;top:70px;left:50%;transform:translateX(-50%);z-index:60;max-width:90%;padding:10px 18px;border-radius:16px;background:rgba(27,16,48,.9);border:1px solid var(--blush);font-size:15px;text-align:center;opacity:0;visibility:hidden;transition:.4s}
+#toast.show{opacity:1;visibility:visible}
+#mute{position:fixed;top:14px;left:14px;z-index:20;width:46px;height:46px;border-radius:50%;border:1px solid var(--blush);background:rgba(27,16,48,.7);color:var(--ink);font-size:20px;cursor:pointer}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<audio id="song" loop preload="auto" referrerpolicy="no-referrer"><source src="https://e.top4top.io/m_39284nbng0.mp3" type="audio/mpeg"><source id="local" src="song.mp3" type="audio/mpeg"></audio>
+<div id="toast" role="status"></div>
+<button id="mute" aria-label="كتم / تشغيل الأغنية">🔊</button>
+
+<div id="gate">
+  <div class="big">💌</div>
+  <h2>اوساراغي… عندي لك شي</h2>
+  <button id="open">افتحي المفاجأة 💗</button>
+</div>
+
+<main>
+<section class="scene" id="s1">
+  <h1>آسف يا اوساراغي 🥺</h1>
+  <p class="sub">لأني تجاهلتك… وما كان لازم</p>
+</section>
+
+<section class="scene" id="s2">
+  <h2 class="t">اعتذاري 💌</h2>
+  <div class="card">
+    <p>اوساراغي، أعترف إني تجاهلتك. وأعرف إن التجاهل أصعب من الزعل نفسه، لأنك تحسين إنك ما تهميني، وهذا أبعد شي عن الحقيقة.</p>
+    <p>ما عندي عذر يبرر هالتصرف، وما أبغى أختبي ورا الانشغال أو غيره. كنتِ موجودة وكنتِ تستاهلين ردّ واهتمام، وأنا قصّرت.</p>
+    <p>آسف من قلبي، وأوعدك ما أخليك تحسين كذا مرة ثانية. 🌷</p>
+  </div>
+</section>
+
+<section class="scene" id="s3">
+  <h2 class="t">كلمات من القلب 🌸</h2>
+  <div class="words">
+    <div class="w">أنتِ أغلى من إني أتجاهلك، وهذا الغلط على أنا مو عليك 💗</div>
+    <div class="w">ضحكتك تنوّر المكان، لا تخلين أحد يطفيها، حتى أنا 🌙</div>
+    <div class="w">أنتِ أقوى مما تتخيلين، وكل شي تحلمين فيه قدرك توصلينه ✨</div>
+    <div class="w">تستاهلين صديق يسمعك ويرد عليك ويقدرك، وأنا راح أكون هالصديق 🤍</div>
+  </div>
+</section>
+
+<section class="scene" id="s4">
+  <h2 class="t">تسامحيني؟ 🥹</h2>
+  <p class="sub">اضغطي على إجابتك… وأنا مستعد لأي شي</p>
+  <div class="row">
+    <button class="btn" id="forgive">سامحتك 💖</button>
+    <button class="btn alt" id="think">أفكر شوي 🤔</button>
+  </div>
+  <div id="yes" aria-live="polite"></div>
+</section>
+</main>
+
+<nav id="nav" aria-label="التنقل بين الصفحات">
+  <button id="next">التالي ‹</button>
+  <div id="dots"><i></i><i></i><i></i><i></i></div>
+  <button id="prev">› السابق</button>
+</nav>
+
+<script>
+(function(){
+  var song=document.getElementById('song'),gate=document.getElementById('gate'),mute=document.getElementById('mute'),started=false;
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  song.volume=.8;
+  var toast=document.getElementById('toast');
+  function say(t){toast.textContent=t;toast.classList.add('show');setTimeout(function(){toast.classList.remove('show')},6000)}
+  document.getElementById('local').addEventListener('error',function(){say('الأغنية ما قدرت تتحمل. حطّ ملف الأغنية باسم song.mp3 بجنب index.html')});
+  function play(){var p=song.play();if(p&&p.then){p.then(function(){started=true;mute.textContent='🔊'}).catch(function(){})}}
+  play(); // autoplay attempt; some browsers block it until the first tap
+  ['click','touchstart','keydown','scroll'].forEach(function(ev){
+    window.addEventListener(ev,function f(){if(!started||song.paused){play()}else{window.removeEventListener(ev,f)}},{passive:true});
+  });
+  document.getElementById('open').onclick=function(){play();gate.classList.add('gone');burst(18)};
+  mute.onclick=function(){if(song.paused){play();mute.textContent='🔊'}else{song.pause();mute.textContent='🔇'}};
+
+  var emojis=['💗','💖','💕','🌸','✨','💞','🤍'];
+  function heart(){
+    if(reduce)return;
+    var h=document.createElement('div');h.className='heart';
+    h.textContent=emojis[Math.floor(Math.random()*emojis.length)];
+    h.style.left=Math.random()*100+'vw';
+    h.style.fontSize=(14+Math.random()*26)+'px';
+    h.style.animationDuration=(6+Math.random()*6)+'s';
+    document.body.appendChild(h);
+    setTimeout(function(){h.remove()},12500);
+  }
+  function burst(n){for(var i=0;i<n;i++)setTimeout(heart,i*90)}
+  setInterval(heart,900);
+
+  var slides=[].slice.call(document.querySelectorAll('.scene')),dots=[].slice.call(document.querySelectorAll('#dots i')),
+      prev=document.getElementById('prev'),next=document.getElementById('next'),cur=0;
+  function show(i){
+    cur=Math.max(0,Math.min(slides.length-1,i));
+    slides.forEach(function(el,k){el.classList.toggle('on',k===cur);if(k===cur)el.scrollTop=0});
+    dots.forEach(function(d,k){d.classList.toggle('on',k===cur)});
+    prev.disabled=cur===0;next.disabled=cur===slides.length-1;
+    burst(6);
+  }
+  next.onclick=function(){show(cur+1)};prev.onclick=function(){show(cur-1)};
+  dots.forEach(function(d,k){d.onclick=function(){show(k)}});
+  document.addEventListener('keydown',function(e){
+    if(e.key==='ArrowLeft')show(cur+1);   // RTL: left = forward
+    if(e.key==='ArrowRight')show(cur-1);
+  });
+  var x0=null;
+  document.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});
+  document.addEventListener('touchend',function(e){
+    if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;x0=null;
+    if(Math.abs(dx)>70)show(dx<0?cur+1:cur-1);
+  },{passive:true});
+  show(0);
+
+  var yes=document.getElementById('yes'),n=0;
+  var msgs=['خذي وقتك… وأنا هنا أنتظرك 🌷','أوعدك ما أتجاهلك مرة ثانية 🥺','طيب بعطيك قلب إضافي 💝','ما راح أمل من الاعتذار 😭💗'];
+  document.getElementById('forgive').onclick=function(){yes.textContent='شكراً يا اوساراغي، وعد مني ما أتجاهلك أبداً 💗';burst(45)};
+  document.getElementById('think').onclick=function(){yes.textContent=msgs[n++%msgs.length];burst(8)};
+})();
+</script>
+</body>
+</html>
