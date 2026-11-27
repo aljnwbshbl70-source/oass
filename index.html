@@ -3,176 +3,345 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>آسف يا اوساراغي 💗</title>
-<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<meta name="robots" content="noindex,nofollow">
+<title>صفحة المندوبين — أسطورة العروس</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--night:#1b1030;--plum:#3a1b5c;--rose:#ff8fb8;--blush:#ffd6e6;--gold:#ffe3a3;--ink:#fff7fb;
---p1:url(https://up6.cc/2026/10/179106289916781.jpg);--p2:url(https://up6.cc/2026/10/179106289921092.jpg);
---p3:url(https://up6.cc/2026/10/179106289924613.jpg);--p4:url(https://up6.cc/2026/10/17910628992714.jpg)}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:'Tajawal',sans-serif;color:var(--ink);background:var(--night);overflow-x:hidden;line-height:1.9}
-.heart{position:fixed;bottom:-40px;pointer-events:none;z-index:5;animation:rise linear forwards}
-@keyframes rise{to{transform:translateY(-115vh) rotate(25deg);opacity:0}}
-
-/* every section = one of her photos as a tinted backdrop, same plum wash everywhere */
-main{position:fixed;inset:0}
-.scene{position:absolute;inset:0;overflow-y:auto;opacity:0;visibility:hidden;transition:opacity .8s,visibility .8s;display:flex;flex-direction:column;align-items:center;justify-content:safe center;text-align:center;padding:80px 22px 130px;
-background:linear-gradient(180deg,rgba(27,16,48,.35),rgba(58,27,92,.55) 55%,rgba(27,16,48,.92)),var(--bg) center/cover no-repeat;background-color:var(--plum)}
-.scene::before,.scene::after{content:"";position:absolute;left:0;right:0;height:110px;pointer-events:none}
-.scene::before,.scene::after{display:none}
-.scene>*{position:relative;z-index:1}
-.scene.on{opacity:1;visibility:visible}
-#s1{--bg:var(--p1)}
-#s2{--bg:var(--p2)}#s3{--bg:var(--p3)}#s4{--bg:var(--p4)}
-
-#gate{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center;padding:24px;
-background:linear-gradient(rgba(27,16,48,.7),rgba(27,16,48,.92)),var(--p3) center/cover,var(--night);transition:opacity .9s,visibility .9s}
-#gate.gone{opacity:0;visibility:hidden}
-#gate .big{font-size:76px;animation:beat 1.3s infinite}
-@keyframes beat{50%{transform:scale(1.18)}}
-#gate h2{font-family:'Aref Ruqaa',serif;font-size:34px;color:var(--blush)}
-button{font-family:'Tajawal',sans-serif}
-.btn,#gate button{font-weight:700;font-size:19px;border:0;border-radius:40px;padding:13px 34px;color:#3a1250;background:linear-gradient(135deg,var(--blush),var(--rose));cursor:pointer;box-shadow:0 0 30px rgba(255,143,184,.5)}
-.btn.alt{background:rgba(255,255,255,.14);color:var(--ink);box-shadow:none;border:1px solid var(--blush)}
-button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-
-h1{font-family:'Aref Ruqaa',serif;font-size:clamp(46px,13vw,80px);line-height:1.35;color:var(--blush);text-shadow:0 2px 30px rgba(27,16,48,.9),0 0 30px rgba(255,143,184,.6)}
-.sub{font-size:20px;max-width:28ch;margin-top:14px;text-shadow:0 2px 14px rgba(27,16,48,.9)}
-h2.t{font-family:'Aref Ruqaa',serif;font-size:38px;color:var(--gold);margin-bottom:22px;text-shadow:0 2px 16px rgba(27,16,48,.9)}
-
-.card{width:100%;max-width:560px;background:rgba(27,16,48,.55);border:1px solid rgba(255,214,230,.35);border-radius:28px;padding:30px 24px;font-size:19px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);text-align:right}
-.card p+p{margin-top:14px}
-.words{display:grid;gap:14px;width:100%;max-width:560px}
-.w{padding:20px;font-size:19px;background:rgba(27,16,48,.5);border:1px solid rgba(255,214,230,.35);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
-.w:nth-child(even){border-radius:24px 24px 24px 6px}.w:nth-child(odd){border-radius:24px 24px 6px 24px}
-.row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:24px}
-#yes{margin-top:26px;font-family:'Aref Ruqaa',serif;font-size:30px;color:var(--blush);min-height:50px;text-shadow:0 2px 14px rgba(27,16,48,.9)}
-
-#nav{position:fixed;bottom:0;left:0;right:0;z-index:20;display:flex;align-items:center;justify-content:center;gap:14px;padding:16px 14px calc(16px + env(safe-area-inset-bottom,0px));background:linear-gradient(transparent,rgba(27,16,48,.85) 60%)}
-#nav button{border:1px solid var(--blush);background:rgba(27,16,48,.65);color:var(--ink);font-weight:700;font-size:17px;border-radius:30px;padding:10px 22px;cursor:pointer;backdrop-filter:blur(6px)}
-#nav button:disabled{opacity:.3;cursor:default}
-#next:not(:disabled){background:linear-gradient(135deg,var(--blush),var(--rose));color:#3a1250;border:0}
-#dots{display:flex;gap:8px}
-#dots i{width:9px;height:9px;border-radius:50%;background:rgba(255,214,230,.35);transition:.3s}
-#dots i.on{background:var(--blush);width:24px;border-radius:6px}
-#toast{position:fixed;top:70px;left:50%;transform:translateX(-50%);z-index:60;max-width:90%;padding:10px 18px;border-radius:16px;background:rgba(27,16,48,.9);border:1px solid var(--blush);font-size:15px;text-align:center;opacity:0;visibility:hidden;transition:.4s}
-#toast.show{opacity:1;visibility:visible}
-#mute{position:fixed;top:14px;left:14px;z-index:20;width:46px;height:46px;border-radius:50%;border:1px solid var(--blush);background:rgba(27,16,48,.7);color:var(--ink);font-size:20px;cursor:pointer}
-@media(prefers-reduced-motion:reduce){*{animation:none!important}html{scroll-behavior:auto}}
+:root{--bg:#faf5f8;--card:#fff;--ink:#1f1424;--muted:#6e5f75;--line:#eadfee;--accent:#8e2a52;--soft:#f6e8ef;--ok:#237a54;--bad:#b82c2c;--wa:#25d366}
+@media(prefers-color-scheme:dark){:root{--bg:#140d18;--card:#1f1524;--ink:#f5edf7;--muted:#aa9bb3;--line:#33233b;--accent:#e05c8f;--soft:#2d1d33;--ok:#4fd99b;--bad:#f87171}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;line-height:1.6}
+[hidden]{display:none!important}
+.wrap{max-width:560px;margin:auto;padding:16px}
+h1{font-size:1.25rem;margin:0;color:var(--accent)}
+header{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
+input{width:100%;padding:12px 14px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:12px;font:inherit}
+input:focus{outline:2px solid var(--accent);border-color:transparent}
+label{display:block;font-weight:600;font-size:.88rem;margin:12px 0 5px}
+button,.btn{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:10px 14px;border-radius:12px;text-decoration:none;display:inline-block;text-align:center}
+button.pri,.btn.pri{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
+button.wa,.btn.wa{background:var(--wa);border-color:var(--wa);color:#fff;font-weight:700}
+button:disabled{opacity:.5;cursor:default}
+.row{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.tabs{display:flex;gap:6px;margin:10px 0;overflow-x:auto}
+.tabs button{white-space:nowrap}.tabs button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.muted{color:var(--muted);font-size:.88rem}
+.badge{font-size:.78rem;font-weight:700;color:var(--accent)}
+.items{display:flex;flex-direction:column;gap:6px;margin:8px 0}
+.it{display:flex;gap:10px;align-items:center}
+.it img{width:46px;height:46px;border-radius:10px;object-fit:cover;background:var(--soft);flex:none}
+.tot{font-weight:700;border-top:1px dashed var(--line);padding-top:8px;margin-top:8px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.acts .pri{flex:1 1 100%}
+.focus{outline:2px solid var(--accent)}
+#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#1f1424;color:#fff;padding:10px 18px;border-radius:99px;font-size:.9rem;opacity:0;transition:.25s;pointer-events:none;z-index:9}
+#toast.show{opacity:1}
+.err{color:var(--bad);min-height:1.5em;margin:10px 0 0}
 </style>
 </head>
 <body>
-<audio id="song" loop preload="auto" referrerpolicy="no-referrer"><source src="https://e.top4top.io/m_39284nbng0.mp3" type="audio/mpeg"><source id="local" src="song.mp3" type="audio/mpeg"></audio>
-<div id="toast" role="status"></div>
-<button id="mute" aria-label="كتم / تشغيل الأغنية">🔊</button>
+<div class="wrap">
+  <header><h1>🚚 صفحة المندوبين</h1><button id="logout" hidden style="padding:6px 12px;font-size:.85rem">خروج</button></header>
 
-<div id="gate">
-  <div class="big">💌</div>
-  <h2>اوساراغي… عندي لك شي</h2>
-  <button id="open">افتحي المفاجأة 💗</button>
+  <!-- 1) الدخول -->
+  <section id="vAuth" class="card" hidden>
+    <p class="muted" style="margin-top:0">الدخول للمندوبين المضافين من الإدارة فقط.</p>
+    <label for="phone">رقم الجوال</label>
+    <input id="phone" type="tel" dir="ltr" inputmode="tel" placeholder="05XXXXXXXX" autocomplete="tel">
+    <label for="pass">كلمة المرور</label>
+    <input id="pass" type="password" autocomplete="current-password">
+    <p class="err" id="authErr"></p>
+    <div class="acts">
+      <button class="pri" id="btnIn">دخول</button>
+      <button id="btnForgot" style="flex:1 1 100%">🔑 نسيت كلمة المرور / أول دخول</button>
+    </div>
+    <p class="muted" style="margin-bottom:0">أول مرة؟ اضغط «نسيت كلمة المرور» لتوثيق رقمك عبر واتساب ثم تحدد كلمة مرورك.</p>
+  </section>
+
+  <!-- 2) توثيق الرقم عبر البوت -->
+  <section id="vVerify" class="card" hidden>
+    <h3 style="margin-top:0">📲 توثيق رقمك</h3>
+    <p class="muted">نتأكد أن الرقم لك عبر واتساب، ثم تحدد كلمة مرور جديدة.</p>
+    <label for="vPhoneIn">رقم الجوال</label>
+    <input id="vPhoneIn" type="tel" dir="ltr" inputmode="tel" placeholder="05XXXXXXXX" autocomplete="tel">
+    <p class="err" id="vMsg" style="color:var(--muted)"></p>
+    <div class="acts">
+      <button class="pri" id="btnVerify">📲 توثيق الرقم عبر واتساب</button>
+      <a class="btn wa" id="btnWa" hidden target="_blank" rel="noopener" style="flex:1 1 100%">🟢 افتح واتساب ثم اضغط إرسال</a>
+      <button id="btnBack" style="flex:1 1 100%">← رجوع لتسجيل الدخول</button>
+    </div>
+  </section>
+
+  <!-- 2.5) كلمة المرور الجديدة -->
+  <section id="vPass" class="card" hidden>
+    <h3 style="margin-top:0">✅ تم توثيق رقمك</h3>
+    <p class="muted">اكتب كلمة المرور التي تريدها (6 أحرف على الأقل). ستدخل بها مستقبلاً مع رقمك.</p>
+    <label for="newPass">كلمة المرور الجديدة</label>
+    <input id="newPass" type="password" autocomplete="new-password">
+    <p class="err" id="passErr"></p>
+    <div class="acts"><button class="pri" id="btnSavePass">حفظ ودخول</button></div>
+  </section>
+
+  <!-- 3) الطلبات -->
+  <section id="vOrders" hidden>
+    <div class="row"><b id="hello"></b><span class="muted" id="count"></span></div>
+    <div class="tabs" id="tabs"></div>
+    <div id="focusBox"></div>
+    <div id="list"></div>
+  </section>
 </div>
+<div id="toast" role="status"></div>
 
-<main>
-<section class="scene" id="s1">
-  <h1>آسف يا اوساراغي 🥺</h1>
-  <p class="sub">لأني تجاهلتك… وما كان لازم</p>
-</section>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signInWithCustomToken, updatePassword, signOut } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
+import { getFirestore, collection, doc, getDoc, setDoc, updateDoc, query, where, orderBy, limit, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
 
-<section class="scene" id="s2">
-  <h2 class="t">اعتذاري 💌</h2>
-  <div class="card">
-    <p>اوساراغي، أعترف إني تجاهلتك. وأعرف إن التجاهل أصعب من الزعل نفسه، لأنك تحسين إنك ما تهميني، وهذا أبعد شي عن الحقيقة.</p>
-    <p>ما عندي عذر يبرر هالتصرف، وما أبغى أختبي ورا الانشغال أو غيره. كنتِ موجودة وكنتِ تستاهلين ردّ واهتمام، وأنا قصّرت.</p>
-    <p>آسف من قلبي، وأوعدك ما أخليك تحسين كذا مرة ثانية. 🌷</p>
-  </div>
-</section>
-
-<section class="scene" id="s3">
-  <h2 class="t">كلمات من القلب 🌸</h2>
-  <div class="words">
-    <div class="w">أنتِ أغلى من إني أتجاهلك، وهذا الغلط على أنا مو عليك 💗</div>
-    <div class="w">ضحكتك تنوّر المكان، لا تخلين أحد يطفيها، حتى أنا 🌙</div>
-    <div class="w">أنتِ أقوى مما تتخيلين، وكل شي تحلمين فيه قدرك توصلينه ✨</div>
-    <div class="w">تستاهلين صديق يسمعك ويرد عليك ويقدرك، وأنا راح أكون هالصديق 🤍</div>
-  </div>
-</section>
-
-<section class="scene" id="s4">
-  <h2 class="t">تسامحيني؟ 🥹</h2>
-  <p class="sub">اضغطي على إجابتك… وأنا مستعد لأي شي</p>
-  <div class="row">
-    <button class="btn" id="forgive">سامحتك 💖</button>
-    <button class="btn alt" id="think">أفكر شوي 🤔</button>
-  </div>
-  <div id="yes" aria-live="polite"></div>
-</section>
-</main>
-
-<nav id="nav" aria-label="التنقل بين الصفحات">
-  <button id="next">التالي ‹</button>
-  <div id="dots"><i></i><i></i><i></i><i></i></div>
-  <button id="prev">› السابق</button>
-</nav>
-
-<script>
-(function(){
-  var song=document.getElementById('song'),gate=document.getElementById('gate'),mute=document.getElementById('mute'),started=false;
-  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  song.volume=.8;
-  var toast=document.getElementById('toast');
-  function say(t){toast.textContent=t;toast.classList.add('show');setTimeout(function(){toast.classList.remove('show')},6000)}
-  document.getElementById('local').addEventListener('error',function(){say('الأغنية ما قدرت تتحمل. حطّ ملف الأغنية باسم song.mp3 بجنب index.html')});
-  function play(){var p=song.play();if(p&&p.then){p.then(function(){started=true;mute.textContent='🔊'}).catch(function(){})}}
-  play(); // autoplay attempt; some browsers block it until the first tap
-  ['click','touchstart','keydown','scroll'].forEach(function(ev){
-    window.addEventListener(ev,function f(){if(!started||song.paused){play()}else{window.removeEventListener(ev,f)}},{passive:true});
-  });
-  document.getElementById('open').onclick=function(){play();gate.classList.add('gone');burst(18)};
-  mute.onclick=function(){if(song.paused){play();mute.textContent='🔊'}else{song.pause();mute.textContent='🔇'}};
-
-  var emojis=['💗','💖','💕','🌸','✨','💞','🤍'];
-  function heart(){
-    if(reduce)return;
-    var h=document.createElement('div');h.className='heart';
-    h.textContent=emojis[Math.floor(Math.random()*emojis.length)];
-    h.style.left=Math.random()*100+'vw';
-    h.style.fontSize=(14+Math.random()*26)+'px';
-    h.style.animationDuration=(6+Math.random()*6)+'s';
-    document.body.appendChild(h);
-    setTimeout(function(){h.remove()},12500);
+const app = initializeApp({
+  apiKey: "AIzaSyDhZrTQ4QFM8AhznH5ArQa9A8_kY86G2vM", authDomain: "astorh-d60b8.firebaseapp.com",
+  projectId: "astorh-d60b8", storageBucket: "astorh-d60b8.firebasestorage.app",
+  messagingSenderId: "881683077545", appId: "1:881683077545:web:d5903a9dc5227194174cb8"
+});
+const auth = getAuth(app), db = getFirestore(app);
+const $ = id => document.getElementById(id);
+const show = v => ["vAuth", "vVerify", "vPass", "vOrders"].forEach(x => $(x).hidden = x !== v);
+function toast(m) { const t = $("toast"); t.textContent = m; t.classList.add("show"); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove("show"), 2600); }
+function el(tag, props = {}, ...kids) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(props)) {
+    if (k === "class") e.className = v; else if (k === "text") e.textContent = v;
+    else if (k.startsWith("on")) e.addEventListener(k.slice(2), v);
+    else if (v !== undefined && v !== null && v !== false) e.setAttribute(k, v);
   }
-  function burst(n){for(var i=0;i<n;i++)setTimeout(heart,i*90)}
-  setInterval(heart,900);
+  kids.flat().forEach(c => c != null && e.append(c));
+  return e;
+}
+const money = n => (Math.round((Number(n) || 0) * 100) / 100) + " ر.س";
 
-  var slides=[].slice.call(document.querySelectorAll('.scene')),dots=[].slice.call(document.querySelectorAll('#dots i')),
-      prev=document.getElementById('prev'),next=document.getElementById('next'),cur=0;
-  function show(i){
-    cur=Math.max(0,Math.min(slides.length-1,i));
-    slides.forEach(function(el,k){el.classList.toggle('on',k===cur);if(k===cur)el.scrollTop=0});
-    dots.forEach(function(d,k){d.classList.toggle('on',k===cur)});
-    prev.disabled=cur===0;next.disabled=cur===slides.length-1;
-    burst(6);
-  }
-  next.onclick=function(){show(cur+1)};prev.onclick=function(){show(cur-1)};
-  dots.forEach(function(d,k){d.onclick=function(){show(k)}});
-  document.addEventListener('keydown',function(e){
-    if(e.key==='ArrowLeft')show(cur+1);   // RTL: left = forward
-    if(e.key==='ArrowRight')show(cur-1);
+/* رقم الجوال → 9665XXXXXXXX (نفس منطق المتجر والبوت) */
+function normPh(v) {
+  let d = String(v || "").replace(/[٠-٩]/g, c => "٠١٢٣٤٥٦٧٨٩".indexOf(c)).replace(/[۰-۹]/g, c => "۰۱۲۳۴۵۶۷۸۹".indexOf(c)).replace(/\D/g, "");
+  if (!d) return ""; if (d.startsWith("00")) d = d.slice(2); else if (d.startsWith("0")) d = "966" + d.slice(1); else if (d.length === 9 && d[0] === "5") d = "966" + d;
+  if (d.startsWith("9660")) d = "966" + d.slice(4);
+  return /^9665\d{8}$/.test(d) ? d : "";
+}
+const emailOf = ph => `p${ph}@courier.astorh.local`;
+const phoneOf = u => (/^p(\d+)@courier\.astorh\.local$/.exec(u?.email || "") || [])[1] || "";
+
+/* ---------- الدخول (رقم + كلمة مرور) ---------- */
+const AUTH_ERR = {
+  "auth/invalid-credential": "الرقم أو كلمة المرور غير صحيحة. إن نسيتها أو هذا أول دخول اضغط «نسيت كلمة المرور».",
+  "auth/user-not-found": "لا يوجد حساب بهذا الرقم. اضغط «نسيت كلمة المرور / أول دخول».", "auth/wrong-password": "كلمة المرور غير صحيحة.",
+  "auth/too-many-requests": "محاولات كثيرة، انتظر قليلاً.", "auth/network-request-failed": "تأكد من الاتصال بالإنترنت."
+};
+async function doLogin() {
+  const ph = normPh($("phone").value), pw = $("pass").value;
+  $("authErr").textContent = "";
+  if (!ph) { $("authErr").textContent = "اكتب رقم جوال سعودي صحيح (05XXXXXXXX)"; return; }
+  if (!pw) { $("authErr").textContent = "اكتب كلمة المرور، أو اضغط «نسيت كلمة المرور»"; return; }
+  try { await signInWithEmailAndPassword(auth, emailOf(ph), pw); }
+  catch (e) { $("authErr").textContent = AUTH_ERR[e.code] || ("تعذر الدخول: " + (e.code || e.message)); }
+}
+$("btnIn").onclick = doLogin;
+$("pass").addEventListener("keydown", e => { if (e.key === "Enter") doLogin(); });
+$("logout").onclick = () => signOut(auth);
+$("btnForgot").onclick = () => { $("vPhoneIn").value = $("phone").value; openVerify(); };
+$("btnBack").onclick = () => { stopVerify(); show("vAuth"); };
+
+/* ---------- الحالة ---------- */
+let unsubs = [];
+const clearSubs = () => { unsubs.forEach(u => u()); unsubs = []; };
+let me = null;               // { uid, phone, name }
+let settingPass = false;     // بين تسجيل الدخول بالتوكن وحفظ كلمة المرور لا نفتح الطلبات
+
+onAuthStateChanged(auth, async user => {
+  clearSubs(); $("logout").hidden = !user;
+  if (!user) { me = null; if ($("vVerify").hidden && $("vPass").hidden) show("vAuth"); return; }
+  if (settingPass) { show("vPass"); return; }
+  const phone = phoneOf(user);
+  if (!phone) { toast("هذا الحساب ليس حساب مندوب"); signOut(auth); return; }
+  me = { uid: user.uid, phone, name: phone };
+  try { const s = await getDoc(doc(db, "staff", user.uid)); if (s.exists() && s.data().name) me.name = s.data().name; } catch { /* الاسم اختياري */ }
+  startOrders();
+});
+
+/* الصلاحية الحقيقية تحكمها قواعد Firestore: إن سُحبت أو لم تُمنح يرفض قراءة الطلبات */
+async function denied() {
+  clearSubs();
+  await signOut(auth);
+  show("vAuth"); $("authErr").textContent = "⚠️ هذا الرقم غير مضاف كمندوب أو سُحبت صلاحيته. تواصل مع الإدارة.";
+}
+
+/* ---------- توثيق الرقم عبر البوت ثم كلمة المرور ---------- */
+const VERR = {
+  invalid_phone: "رقم الجوال غير صحيح", bot_offline: "خدمة التوثيق غير متاحة حالياً، حاول بعد قليل", rate_limited: "انتظر ثواني ثم حاول مرة أخرى",
+  expired: "انتهت صلاحية الكود، اطلب كوداً جديداً", server_error: "تعذّر تجهيز دخولك الآن، حاول بعد قليل",
+  not_courier: "رقمك موثّق لكنه غير مضاف كمندوب. تواصل مع الإدارة لإضافتك."
+};
+let vUnsub = null, vTimer = null, vWaiting = false;
+const stopVerify = () => { vUnsub?.(); vUnsub = null; clearTimeout(vTimer); vWaiting = false; };
+const nonce = () => Array.from(crypto.getRandomValues(new Uint8Array(24)), b => b.toString(16).padStart(2, "0")).join("");
+
+function openVerify() {
+  stopVerify(); show("vVerify");
+  $("btnVerify").disabled = false; $("btnVerify").textContent = "📲 توثيق الرقم عبر واتساب"; $("btnWa").hidden = true; $("vMsg").textContent = "";
+  const id = nonce(), ref = doc(db, "courierAccess", id);
+  vUnsub = onSnapshot(ref, async s => {
+    const d = s.data(); if (!d || !vWaiting) return;
+    if (d.status === "verified" && d.token) {
+      stopVerify(); settingPass = true;
+      try { await signInWithCustomToken(auth, d.token); show("vPass"); }
+      catch (e) { settingPass = false; show("vVerify"); $("vMsg").textContent = "⚠️ تعذّر الدخول: " + (e.code || e.message); }
+    } else if (d.status === "pending" && d.waLink) {
+      $("btnWa").href = d.waLink; $("btnWa").hidden = false; $("btnVerify").disabled = false; $("btnVerify").textContent = "🔄 كود جديد";
+      $("vMsg").textContent = d.lastError === "mismatch" ? "⚠️ أرسلت من رقم غير الرقم المكتوب. أرسل من نفس الرقم." : "اضغط الزر الأخضر ثم أرسل الرسالة الجاهزة كما هي.";
+    } else if (VERR[d.status]) { clearTimeout(vTimer); $("vMsg").textContent = "⚠️ " + VERR[d.status]; $("btnWa").hidden = true; $("btnVerify").disabled = false; $("btnVerify").textContent = "📲 توثيق الرقم عبر واتساب"; }
+  }, () => { $("vMsg").textContent = "⚠️ تعذّر الاتصال بخدمة التوثيق"; });
+  $("btnVerify").onclick = async () => {
+    const ph = normPh($("vPhoneIn").value);
+    if (!ph) { $("vMsg").textContent = "⚠️ اكتب رقم جوال سعودي صحيح (05XXXXXXXX)"; return; }
+    $("btnVerify").disabled = true; $("btnWa").hidden = true; vWaiting = true; $("vMsg").textContent = "جارٍ تجهيز الكود...";
+    try {
+      await setDoc(ref, { phone: ph, status: "requested", requestedAt: serverTimestamp() }, { merge: true });
+      clearTimeout(vTimer);
+      vTimer = setTimeout(() => { if (vWaiting && $("btnWa").hidden && !$("vVerify").hidden) { $("vMsg").textContent = "⚠️ الخدمة لا تستجيب الآن، حاول بعد قليل"; $("btnVerify").disabled = false; } }, 15000);
+    } catch (e) { $("vMsg").textContent = "تعذر الطلب: " + (e.code || e.message); $("btnVerify").disabled = false; }
+  };
+}
+
+$("btnSavePass").onclick = async () => {
+  const pw = $("newPass").value; $("passErr").textContent = "";
+  if (pw.length < 6) { $("passErr").textContent = "كلمة المرور 6 أحرف على الأقل"; return; }
+  $("btnSavePass").disabled = true;
+  try {
+    await updatePassword(auth.currentUser, pw);
+    settingPass = false; $("newPass").value = ""; $("pass").value = "";
+    const u = auth.currentUser, phone = phoneOf(u);
+    me = { uid: u.uid, phone, name: phone };
+    try { const s = await getDoc(doc(db, "staff", u.uid)); if (s.exists() && s.data().name) me.name = s.data().name; } catch { /* اختياري */ }
+    $("logout").hidden = false; startOrders(); toast("تم حفظ كلمة المرور ✓");
+  } catch (e) { $("passErr").textContent = "تعذّر الحفظ: " + (e.code === "auth/requires-recent-login" ? "أعد التوثيق عبر واتساب" : (e.code || e.message)); }
+  $("btnSavePass").disabled = false;
+};
+
+/* ---------- الطلبات ---------- */
+const ST = [["buying", "🛒 جاري الشراء"], ["bought", "✅ تم الشراء"], ["delivering", "🚚 في الطريق"], ["done", "🏁 تم التسليم"]];
+const ST_ALL = { new: "🆕 جديد", preparing: "⏳ تجهيز", cancelled: "ملغي", ...Object.fromEntries(ST) };
+let tab = "new", freeDocs = [], mineDocs = [], all = [], first = true, busy = false;
+let focusId = (location.hash.match(/^#d=(.+)$/) || [])[1] || "";
+window.addEventListener("hashchange", () => { focusId = (location.hash.match(/^#d=(.+)$/) || [])[1] || ""; draw(); });
+
+/* قائمتان مستقلتان: الطلبات الجديدة (الأحدث)، وطلباتي (مهما كان عمرها) */
+function mergeAll() { const m = new Map(); [...freeDocs, ...mineDocs].forEach(d => m.set(d.id, d)); all = [...m.values()]; }
+
+function startOrders() {
+  if (!$("vOrders").hidden) return;
+  show("vOrders"); $("hello").textContent = "أهلاً " + me.name;
+  first = true;
+  const onErr = e => e.code === "permission-denied" ? denied() : toast("تعذر تحميل الطلبات: " + (e.code || e.message));
+  unsubs.push(onSnapshot(query(collection(db, "orders"), orderBy("createdAt", "desc"), limit(60)), s => {
+    if (!first && s.docChanges().some(c => c.type === "added" && !c.doc.data().courierUid)) { toast("🔔 طلب جديد!"); navigator.vibrate?.(300); }
+    first = false; freeDocs = s.docs; mergeAll(); draw();
+  }, onErr));
+  unsubs.push(onSnapshot(query(collection(db, "orders"), where("courierUid", "==", me.uid), limit(150)), s => {
+    mineDocs = s.docs; mergeAll(); draw();
+  }, onErr));
+}
+
+const isMine = o => o.courierUid === me.uid;
+const isFree = o => !o.courierUid && !o.courier;
+function sets() {
+  const act = all.filter(d => !["done", "cancelled"].includes(d.data().status));
+  return {
+    new: act.filter(d => isFree(d.data())),
+    mine: act.filter(d => isMine(d.data())),
+    done: all.filter(d => isMine(d.data()) && d.data().status === "done")
+  };
+}
+function draw() {
+  if ($("vOrders").hidden || !me) return;
+  const s = sets();
+  $("count").textContent = `${s.new.length} جديدة`;
+  $("tabs").replaceChildren(...[["new", "🆕 جديدة"], ["mine", "🚚 طلباتي"], ["done", "🏁 منتهية"]].map(([k, t]) =>
+    el("button", { class: tab === k ? "on" : "", text: `${t} (${s[k].length})`, onclick: () => { tab = k; draw(); } })));
+  const f = focusId && all.find(d => d.id === focusId);
+  $("focusBox").replaceChildren(...(f ? [el("p", { class: "badge", text: "🔎 الطلب المطلوب" }), card(f, true)] : []));
+  const rest = s[tab].filter(d => !f || d.id !== f.id);
+  $("list").replaceChildren(...(rest.length ? rest.map(d => card(d)) : [el("p", { class: "muted", style: "text-align:center;padding:30px 0", text: "لا توجد طلبات هنا" })]));
+}
+
+function card(d, isFocus) {
+  const o = d.data(), mine = isMine(o), idx = ST.findIndex(x => x[0] === o.status), nx = ST[idx + 1];
+  const ph = String(o.phone || "").replace(/\D/g, "");
+  const waNum = ph.startsWith("0") ? "966" + ph.slice(1) : ph;
+  const items = el("div", { class: "items" }, ...(o.items || []).map(i =>
+    el("div", { class: "it" }, i.image ? el("img", { src: i.image, alt: "", loading: "lazy", onerror: e => e.target.remove() }) : null,
+      el("div", {}, el("b", { text: `${i.qty}x ${i.name}` }), el("div", { class: "muted", text: [i.size, i.flavor, i.note].filter(Boolean).join(" • ") })))));
+  const acts = el("div", { class: "acts" });
+  if (isFree(o)) acts.append(el("button", { class: "pri", text: "✋ أخذ الطلب", disabled: busy, onclick: () => take(d) }));
+  else if (mine) {
+    if (ph) acts.append(el("a", { class: "btn", href: `tel:${ph}`, text: "📞 اتصال" }), el("a", { class: "btn", href: `https://wa.me/${waNum}`, target: "_blank", rel: "noopener", text: "💬 واتساب" }));
+    if (o.locationUrl && /^https?:\/\//.test(o.locationUrl)) acts.append(el("a", { class: "btn", href: o.locationUrl, target: "_blank", rel: "noopener", text: "🧭 توجيه" }));
+    acts.append(el("button", { text: "📋 نسخ العنوان", onclick: () => navigator.clipboard?.writeText(o.address || "").then(() => toast("تم النسخ")) }));
+    const next = nx || (["new", "preparing"].includes(o.status) ? ST[0] : null);
+    if (next) acts.append(el("button", { class: "pri", text: "التالي ← " + next[1], disabled: busy, onclick: () => setStatus(d, next[0]) }));
+    if (o.status === "buying") acts.append(el("button", { text: "↩️ إرجاع الطلب للقائمة", disabled: busy, onclick: () => release(d) }));
+  } else acts.append(el("span", { class: "muted", text: `✅ مع المندوب ${o.courier || ""}` }));
+  return el("div", { class: "card" + (isFocus ? " focus" : ""), style: (o.courierUid && !mine) ? "opacity:.55" : "" },
+    el("div", { class: "row" }, el("b", { text: o.customerName || "" }), el("span", { class: "badge", text: ST_ALL[o.status] || o.status })),
+    el("div", { class: "muted", text: "📍 " + (o.address || "") }),
+    o.notes ? el("div", { class: "muted", text: "📝 " + o.notes }) : null,
+    o.gift ? el("div", { class: "muted", text: "🎁 هدية إلى " + o.gift.name }) : null,
+    o.integrity?.ok === false ? el("div", { class: "muted", style: "color:var(--bad)", text: "⚠️ " + (o.integrity.issues || []).join(" • ") }) : null,
+    items,
+    el("div", { class: "row tot" },
+      el("span", { text: o.paid ? "✅ مدفوع مسبقاً" : "💰 المطلوب تحصيله" }),
+      el("span", { text: o.paid ? "" : money(o.total) })),
+    acts);
+}
+
+/* يمنع الضغط المزدوج أثناء الحفظ */
+async function guarded(fn) {
+  if (busy) return;
+  busy = true; draw();
+  try { await fn(); }
+  finally { busy = false; draw(); }
+}
+function take(d) {
+  return guarded(async () => {
+    try { await updateDoc(d.ref, { courier: me.name, courierPhone: me.phone, courierUid: me.uid, status: "buying" }); toast("تم أخذ الطلب ✓"); tab = "mine"; }
+    catch (e) { toast(e.code === "permission-denied" ? "سبقك مندوب آخر على هذا الطلب" : "تعذر أخذ الطلب"); }
   });
-  var x0=null;
-  document.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});
-  document.addEventListener('touchend',function(e){
-    if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;x0=null;
-    if(Math.abs(dx)>70)show(dx<0?cur+1:cur-1);
-  },{passive:true});
-  show(0);
-
-  var yes=document.getElementById('yes'),n=0;
-  var msgs=['خذي وقتك… وأنا هنا أنتظرك 🌷','أوعدك ما أتجاهلك مرة ثانية 🥺','طيب بعطيك قلب إضافي 💝','ما راح أمل من الاعتذار 😭💗'];
-  document.getElementById('forgive').onclick=function(){yes.textContent='شكراً يا اوساراغي، وعد مني ما أتجاهلك أبداً 💗';burst(45)};
-  document.getElementById('think').onclick=function(){yes.textContent=msgs[n++%msgs.length];burst(8)};
-})();
+}
+function setStatus(d, st) {
+  if (st === "done") return confirmDelivery(d);
+  return guarded(async () => {
+    try { await updateDoc(d.ref, { status: st }); toast("تم التحديث ✓"); }
+    catch { toast("تعذر التحديث"); }
+  });
+}
+/* التسليم يتم بكود الاستلام الذي وصل العميل: يكتبه المندوب، والخادم يتحقق منه */
+const DMSG = { ok: "تم التسليم ✓", wrong: "الكود غير صحيح، تأكد من الكود مع العميل", expired: "انتهت صلاحية الكود أو لم يُرسل بعد", locked: "تم تجاوز عدد المحاولات، تواصل مع الإدارة", forbidden: "هذا الطلب ليس لك", wrong_state: "حالة الطلب لا تسمح بالتسليم الآن" };
+function confirmDelivery(d) {
+  const code = (prompt("اكتب كود الاستلام (6 أرقام) من العميل:") || "").replace(/\D/g, "");
+  if (code.length !== 6) { toast("اكتب الكود المكوّن من 6 أرقام"); return; }
+  return guarded(async () => {
+    const ref = doc(db, "deliveryConfirm", d.id);
+    await setDoc(ref, { code, courierUid: me.uid, result: null, at: serverTimestamp() });
+    await new Promise(res => {
+      const u = onSnapshot(ref, s => { const r = s.data()?.result; if (r) { u(); toast(DMSG[r] || "تعذر التحقق"); res(); } });
+      setTimeout(() => { u(); toast("لم يصل رد من الخادم، حاول مرة أخرى"); res(); }, 20000);
+    });
+  });
+}
+function release(d) {
+  if (!confirm("إرجاع الطلب للقائمة ليأخذه مندوب آخر؟")) return;
+  return guarded(async () => {
+    try { await updateDoc(d.ref, { courier: "", courierPhone: "", courierUid: "", status: "new" }); toast("تم إرجاع الطلب"); tab = "new"; }
+    catch { toast("تعذر الإرجاع"); }
+  });
+}
 </script>
 </body>
 </html>
